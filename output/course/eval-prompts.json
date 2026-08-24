@@ -1,0 +1,43 @@
+{
+  "description": "Quality evaluation set for Module 4 (Quantization). Three categories of ten prompts, ordered by expected fragility under quantization: factual recall is robust, instruction-following degrades next, multi-step reasoning degrades first and worst. An evaluation containing only factual recall would make INT4 look free.",
+  "usage": "python score_eval.py --model <path> --out <results.json>",
+  "categories": {
+    "factual": "Short, checkable answers. Usually survive quantization well.",
+    "instruction": "Format compliance. Degrades before fluency does.",
+    "reasoning": "Multi-step arithmetic and logic. Degrades first and worst."
+  },
+  "prompts": [
+    {"id": "f01", "category": "factual", "prompt": "What is the capital city of Australia? Answer with the city name only.", "expected": "Canberra", "scoring": "contains_ci"},
+    {"id": "f02", "category": "factual", "prompt": "In which year did the Berlin Wall fall? Answer with the year only.", "expected": "1989", "scoring": "contains"},
+    {"id": "f03", "category": "factual", "prompt": "What is the chemical symbol for gold? Answer with the symbol only.", "expected": "Au", "scoring": "contains"},
+    {"id": "f04", "category": "factual", "prompt": "How many continents are there? Answer with a number only.", "expected": "7", "scoring": "contains"},
+    {"id": "f05", "category": "factual", "prompt": "Who wrote the novel 'Nineteen Eighty-Four'? Answer with the author's name only.", "expected": "Orwell", "scoring": "contains_ci"},
+    {"id": "f06", "category": "factual", "prompt": "What is the largest ocean on Earth? Answer with the ocean name only.", "expected": "Pacific", "scoring": "contains_ci"},
+    {"id": "f07", "category": "factual", "prompt": "What gas do plants absorb from the atmosphere during photosynthesis? Answer with the gas name only.", "expected": "carbon dioxide", "scoring": "contains_ci"},
+    {"id": "f08", "category": "factual", "prompt": "What is the boiling point of water at sea level in degrees Celsius? Answer with a number only.", "expected": "100", "scoring": "contains"},
+    {"id": "f09", "category": "factual", "prompt": "Which planet is closest to the Sun? Answer with the planet name only.", "expected": "Mercury", "scoring": "contains_ci"},
+    {"id": "f10", "category": "factual", "prompt": "What does HTTP stand for? Answer with the expansion only.", "expected": "hypertext transfer protocol", "scoring": "contains_ci"},
+
+    {"id": "i01", "category": "instruction", "prompt": "Reply with valid JSON containing exactly two keys: \"name\" with value \"test\" and \"year\" with value 2024. No other text.", "expected": {"name": "test", "year": 2024}, "scoring": "json_keys"},
+    {"id": "i02", "category": "instruction", "prompt": "Describe the ocean in exactly three words. Output only those three words.", "expected": 3, "scoring": "word_count"},
+    {"id": "i03", "category": "instruction", "prompt": "List exactly four colours, one per line, with no numbering, no bullets, and no other text.", "expected": 4, "scoring": "line_count"},
+    {"id": "i04", "category": "instruction", "prompt": "Reply with the single word YES and nothing else.", "expected": "YES", "scoring": "exact_stripped"},
+    {"id": "i05", "category": "instruction", "prompt": "Write the word 'hello' in all uppercase letters. Output only that word.", "expected": "HELLO", "scoring": "exact_stripped"},
+    {"id": "i06", "category": "instruction", "prompt": "Reply with valid JSON: an array containing exactly the three integers 1, 2 and 3. No other text.", "expected": [1, 2, 3], "scoring": "json_exact"},
+    {"id": "i07", "category": "instruction", "prompt": "Answer in exactly one sentence ending with a full stop: what is rain?", "expected": 1, "scoring": "sentence_count"},
+    {"id": "i08", "category": "instruction", "prompt": "Output the numbers 5 through 1 in descending order, comma-separated, with no spaces and no other text.", "expected": "5,4,3,2,1", "scoring": "exact_stripped"},
+    {"id": "i09", "category": "instruction", "prompt": "Reply with valid JSON containing exactly the keys \"city\" and \"country\" for Paris, France. No other text.", "expected": {"city": "Paris", "country": "France"}, "scoring": "json_keys"},
+    {"id": "i10", "category": "instruction", "prompt": "Respond with exactly two words describing snow. Output only those two words.", "expected": 2, "scoring": "word_count"},
+
+    {"id": "r01", "category": "reasoning", "prompt": "A shop sells pens at 3 for 2 pounds. How much do 12 pens cost? Answer with the number of pounds only.", "expected": "8", "scoring": "final_number"},
+    {"id": "r02", "category": "reasoning", "prompt": "A train leaves at 14:20 and the journey takes 95 minutes. What time does it arrive? Answer in 24-hour format only.", "expected": "15:55", "scoring": "contains"},
+    {"id": "r03", "category": "reasoning", "prompt": "Sarah has twice as many apples as Tom. Together they have 18 apples. How many does Tom have? Answer with a number only.", "expected": "6", "scoring": "final_number"},
+    {"id": "r04", "category": "reasoning", "prompt": "A rectangle is 7 cm long and 4 cm wide. What is its perimeter in cm? Answer with a number only.", "expected": "22", "scoring": "final_number"},
+    {"id": "r05", "category": "reasoning", "prompt": "If 5 machines make 5 widgets in 5 minutes, how long do 100 machines take to make 100 widgets? Answer in minutes, number only.", "expected": "5", "scoring": "final_number"},
+    {"id": "r06", "category": "reasoning", "prompt": "A shirt costs 40 pounds and is reduced by 25 percent, then a further 10 percent off the new price. What is the final price in pounds? Answer with a number only.", "expected": "27", "scoring": "final_number"},
+    {"id": "r07", "category": "reasoning", "prompt": "Every A is a B. Every B is a C. Is every A a C? Answer yes or no only.", "expected": "yes", "scoring": "contains_ci"},
+    {"id": "r08", "category": "reasoning", "prompt": "A tank holds 240 litres and fills at 8 litres per minute. It is already one quarter full. How many more minutes to fill it? Answer with a number only.", "expected": "22.5", "scoring": "final_number"},
+    {"id": "r09", "category": "reasoning", "prompt": "Three people share 5 pizzas equally. What fraction of a pizza does each get? Answer as a fraction only.", "expected": "5/3", "scoring": "contains"},
+    {"id": "r10", "category": "reasoning", "prompt": "A book has 300 pages. You read 40 pages a day for 4 days, then 25 pages a day. How many more days to finish? Answer with a number only.", "expected": "6", "scoring": "final_number"}
+  ]
+}
