@@ -1,0 +1,67 @@
+# Multiple-choice version of the quiz in module-04-quiz.md (question N = question N there).
+# The lesson's model answer is shown as the explanation. `source` fingerprints the original
+# question + answer; if the lesson changes, the site flags the question for review.
+- source: 9ba83d711578
+  question: A machine has 80 GB/s of memory bandwidth. A model has 3 billion parameters. What are the decode ceilings for FP16, INT8 and INT4?
+  options:
+    - About 6.7, 13.3 and 26.7 tokens/sec
+    - About 13.3, 20.0 and 26.7 tokens/sec
+    - About 13.3, 26.7 and 53.3 tokens/sec
+    - About 26.7, 53.3 and 106.7 tokens/sec
+  correct: 2
+- source: 84da987883b6
+  question: A reranking service takes 1,500-token documents in and returns a single relevance score. The team quantizes from FP16 to INT4 and measures almost no speedup. What is the right diagnosis?
+  options:
+    - It is prefill-dominated and compute-bound, so faster compute or batching would help instead
+    - The quantization failed silently, so they should re-export the INT4 model and measure it again
+    - INT4 is too aggressive for reranking, so INT8 would give the speedup they were expecting
+    - The calibration set was too small, so the scale factors never reduced the bytes being read
+  correct: 0
+- source: 3112ae614d51
+  question: A 7B model runs on a 24 GB GPU with 2 GB reserved for activations. KV cache is 128 KB per token and you want 4,096-token contexts. How many concurrent conversations fit at FP16, INT8 and INT4?
+  options:
+    - About 19, 32 and 39
+    - About 15, 28 and 35
+    - About 15, 30 and 60
+    - About 8, 15 and 18
+  correct: 1
+- source: ec6af0aa5424
+  question: A colleague reports that quantizing to INT4 made their model 4.1x faster than the FP16 baseline. What should you suspect?
+  options:
+    - They used an unusually effective quantization method
+    - Their model has grouped-query attention
+    - Nothing, since 4x is the expected result for INT4
+    - Their FP16 baseline was measured without warmup
+  correct: 3
+- source: 9bd867026b69
+  question: A quantized customer support assistant scored well in testing, but weeks after launch it handles product technical-spec questions noticeably worse while still writing fluently. It was calibrated on a general-purpose text corpus. What is the most likely cause and fix?
+  options:
+    - The weights drifted over time; reload the original checkpoint every week
+    - INT4 is unsuitable for support; switch to FP16 and skip quantization entirely
+    - The KV cache is filling up; lower max_model_len to keep answers accurate
+    - Calibration mismatch; recalibrate and evaluate on real production queries
+  correct: 3
+- source: 104f3a3266b6
+  question: "Evaluation scores (factual / instruction / reasoning, out of 10, and speed vs FP16): FP16 9/9/8 at 1.0x, INT8 9/9/7 at 1.8x, INT4 9/7/4 at 3.1x. Choose variants for (a) a customer assistant answering pricing and quantity questions, (b) offline first-draft summaries reviewed by humans, (c) next-few-words autocomplete."
+  options:
+    - (a) FP16 or INT8; (b) INT4; (c) INT4
+    - (a) INT4; (b) FP16 or INT8; (c) INT8
+    - (a) INT8; (b) INT8; (c) FP16 or INT8
+    - (a) FP16; (b) FP16; (c) INT4
+  correct: 0
+- source: be8dfd4f340c
+  question: 'A colleague says: "I quantized the model and read through twenty outputs. They all look great. Ship it." Why is this insufficient evidence?'
+  options:
+    - Twenty outputs is fine, but they should have been read by a second person to avoid bias
+    - Fluency degrades last, and unscored outputs with no expected answers cannot show errors
+    - Reading outputs is valid, but it must be repeated on the FP16 model at the same temperature
+    - Output quality does not matter for quantization; only speed and memory should be checked
+  correct: 1
+- source: 2d15e7ee8f2f
+  question: Which is the strongest reason not to rely on perplexity alone when deciding whether to ship a quantized model?
+  options:
+    - Perplexity is too expensive to compute on a full evaluation set
+    - Perplexity is only defined for models stored in FP16 precision
+    - It measures language modelling on sample text, not your task
+    - Perplexity does not account for the inference speed of the model
+  correct: 2

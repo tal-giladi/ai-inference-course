@@ -1,0 +1,51 @@
+# Multiple-choice version of the quiz in module-08-quiz.md (question N = question N there).
+# The lesson's model answer is shown as the explanation. `source` fingerprints the original
+# question + answer; if the lesson changes, the site flags the question for review.
+- source: 45a92a2dba1c
+  question: "An AWS deployment: push the image to ECR, create a SageMaker Model with an execution role, create an Endpoint Config with an accelerated instance type, create the Endpoint, attach a scaling policy, view metrics in CloudWatch. Which is the equivalent Azure ML sequence?"
+  options:
+    - ACR, Model with IAM role, Endpoint Config, Endpoint, scaling policy, CloudWatch
+    - Artifact Registry, Model, Endpoint with deployed model, autoscaling, Cloud Monitoring
+    - ACR, Registered Model with managed identity, Online Endpoint, Deployment, Azure Monitor
+    - ACR, Registered Model with service account, single Endpoint, autoscaler, Cloud Logging
+  correct: 2
+- source: 0bf1fd3e6c88
+  question: An endpoint enters a failed state and no container logs exist at all. Which permission of the execution identity is most likely missing?
+  options:
+    - Object storage read, to fetch the model weights
+    - Metrics and logs write, to publish telemetry
+    - GPU quota for the chosen instance family
+    - Container registry pull, to fetch the image
+  correct: 3
+- source: 53d8f3500ea5
+  question: TTFT and TPOT are both normal, queue depth is 0, but the error rate is spiking to 6%, all timeouts. What is the diagnosis and action?
+  options:
+    - Server overload; scale out to more instances immediately
+    - A layer in front of the server; compare client vs server latency
+    - Slow generation; quantize the model to cut request latency
+    - KV cache pressure; raise cache memory to stop preemption
+  correct: 1
+- source: bfcf6b27a05b
+  question: "A service must meet p99 under 4 s and 99.5% success. Proposed alerts: (1) GPU utilization above 75%, (2) p99 above 4 s sustained 5 minutes, (3) any single request over 4 s, (4) error rate above 0.5% over 10 minutes. Which plan is right?"
+  options:
+    - Keep 2 and 4, remove 1 and 3, add queue depth non-zero for 10+ minutes
+    - Keep 2, 3 and 4, remove 1, add GPU memory above 90% for 10+ minutes
+    - Keep all four, and add queue depth non-zero for 10+ minutes as well
+    - Keep 1 and 4, remove 2 and 3, add CPU utilization above 80% sustained
+  correct: 0
+- source: 42a3324f74bb
+  question: 'A logging policy says: "Log the full prompt and completion for every request, retained indefinitely, in the shared application log group." Which revision best fixes the risks while keeping user complaints debuggable?'
+  options:
+    - Keep full logging but move it to cold storage to reduce the cost
+    - Stop logging requests entirely so no user data is ever retained
+    - Always log metadata with a correlation ID; sample content briefly, restricted
+    - Keep full content but hash the user ID so the logs count as anonymized
+  correct: 2
+- source: 8826c4463bec
+  question: Your team needs six GPU instances for a product launch in three weeks. What should you do today?
+  options:
+    - Nothing yet; cloud capacity is self-service and provisions in minutes
+    - Reserve a load balancer and DNS name for the launch in advance
+    - Benchmark the model on six CPU instances as a stand-in first
+    - Check GPU quota for that family and region, and file an increase
+  correct: 3

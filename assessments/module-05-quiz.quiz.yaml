@@ -1,0 +1,59 @@
+# Multiple-choice version of the quiz in module-05-quiz.md (question N = question N there).
+# The lesson's model answer is shown as the explanation. `source` fingerprints the original
+# question + answer; if the lesson changes, the site flags the question for review.
+- source: 52539a608551
+  question: 'A vendor claims: "Our inference engine delivers 4,200 tokens/sec - 3.8x faster than the leading alternative. Average latency: 340 ms." Which question most directly tests whether this comparison is fair?'
+  options:
+    - What license the vendor's engine is released under
+    - Whether the vendor's engine supports streaming output
+    - Whether both engines ran the same hardware, precision and concurrency
+    - Whether 4,200 tok/s beats the model's advertised maximum
+  correct: 2
+- source: 6c2ba99202dd
+  question: 'A load sweep gives (concurrency: throughput tok/s, p99 s, queue depth): 1: 31, 4.4, 0 | 4: 118, 5.1, 0 | 8: 205, 6.8, 0 | 16: 268, 13.1, 2 | 32: 291, 29.4, 11 | 64: 294, 61.7, 34. For a requirement of "maximize throughput, latency irrelevant", which operating point should you choose?'
+  options:
+    - 16, because that is where the knee of the curve begins
+    - 32, because 64 adds only about 1% throughput for double the latency
+    - 64, because it delivers the highest throughput in the table
+    - 8, because queue depth is still zero at that concurrency
+  correct: 1
+- source: 05f574241e9a
+  question: A CPU deployment shows TPOT 88 ms, measured 11.4 tok/s against a calculated bandwidth ceiling of 13 tok/s, with all cores at 35%. What is the bottleneck and the right change?
+  options:
+    - Compute-bound; raise the thread count to use the idle cores
+    - Client-bound; add more load generator workers and re-run
+    - Thread contention; retune intra-op and inter-op session options
+    - Bandwidth-bound at 88% of ceiling; no change, only quantization helps
+  correct: 3
+- source: 2442745f384f
+  question: You benchmark five model variants under a chat-shaped workload and rank them. A colleague plans to deploy the winner for a document summarization service. What is the problem?
+  options:
+    - Chat is decode-dominated and summarization prefill-dominated, so the ranking may not transfer
+    - Nothing - the fastest variant is the fastest regardless of the workload it serves
+    - The benchmark should have used higher concurrency to reflect production load
+    - Summarization requires a different model architecture than chat does
+  correct: 0
+- source: be1bdb03c398
+  question: Your load test shows throughput plateauing at 140 tok/s. Before concluding this is your server's capacity, what must you check?
+  options:
+    - Rerun with a longer warmup to rule out cold caches
+    - Switch to FP16 to rule out quantization overhead
+    - Server queue depth and utilization, to rule out the client
+    - Raise max_num_seqs, since a plateau means the cap was hit
+  correct: 2
+- source: 8969cacb22ca
+  question: You are writing the header block of a benchmark report for skeptical readers. Which set of fields is required?
+  options:
+    - Model name, engine version, date, peak tokens/sec and mean latency
+    - Hardware, average latency, fastest run and single-request throughput
+    - GPU price, sample prompts, mean throughput and total test duration
+    - Hardware, workload shape, concurrency, warmup method, percentiles, variance
+  correct: 3
+- source: 07b9535cb6a3
+  question: A team spent three weeks tuning threads, buffers and graph optimization, improving throughput from 12.1 to 13.0 tok/s. Their calculated bandwidth ceiling is 14 tok/s. What should you tell them?
+  options:
+    - They are at 93% of the ceiling; only quantization can raise it meaningfully
+    - They are at 93% of the ceiling; keep tuning threads, the last 7% is reachable
+    - They gained 7% so far; a higher graph optimization level will add much more
+    - They are at 86% of the ceiling; buffer allocation still has large headroom
+  correct: 0

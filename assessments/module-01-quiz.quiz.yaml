@@ -1,0 +1,67 @@
+# Multiple-choice version of the quiz in module-01-quiz.md (question N = question N there).
+# The lesson's model answer is shown as the explanation. `source` fingerprints the original
+# question + answer; if the lesson changes, the site flags the question for review.
+- source: 94ec13a97417
+  question: A request has a 3,000-token prompt and a 40-token output. Which change would most improve its end-to-end latency?
+  options:
+    - Quantizing the model from FP16 to INT4
+    - Upgrading to a machine with faster memory bandwidth
+    - Upgrading to a machine with a faster processor
+    - Increasing the batch size
+  correct: 2
+- source: 12044f410b22
+  question: 'A colleague reports: "Our chat service got slower this week. Average latency went from 1.2 to 1.4 seconds." What is the best critique of this report?'
+  options:
+    - A mean hides the tail and one number mixes prefill and decode; ask for TTFT and TPOT percentiles plus prompt and output lengths
+    - A 0.2 s change is within normal noise; ask them to rerun the same average over a longer window before anyone starts investigating it
+    - Latency is the wrong metric for chat; ask for aggregate tokens per second across the whole fleet for both weeks instead
+    - Averages are fine but seconds are too coarse; ask for the same mean in milliseconds, measured separately on each server
+  correct: 0
+- source: f7da1314ea5f
+  question: A 13B-parameter model in FP16 has 40 layers, 8 KV heads and head_dim 128. You want to serve 8,192-token contexts at batch size 8. Does it fit on a 48 GB GPU?
+  options:
+    - "No: in this precision the weights alone take about 52 GB"
+    - "No: 26 GB of weights plus about 21 GB of KV cache and overhead exceed 48 GB"
+    - "Yes, easily: 26 GB of weights plus about 1.3 GB of KV cache leaves 20 GB free"
+    - "Yes: 26 GB weights + 10.5 GB KV cache + overhead is about 39 GB"
+  correct: 3
+- source: b3719814c637
+  question: A student measures 22 tokens/sec on a model whose calculated bandwidth ceiling is 18 tokens/sec. What is the most likely explanation?
+  options:
+    - The machine has unusually efficient memory access
+    - There is an error in the ceiling calculation
+    - The measurement included the warmup run
+    - Grouped-query attention is reducing the bytes that need to be read
+  correct: 1
+- source: af8235a59482
+  question: "Twelve request latencies, in seconds: 2.1, 2.3, 2.2, 2.4, 2.2, 2.5, 2.3, 2.2, 2.6, 2.3, 2.4, 14.8. Which statement is correct?"
+  options:
+    - Mean 3.36 s, p50 2.3 s, and the p99 is reliably 14.8 s
+    - Mean 3.36 s, p50 2.3 s, and 12 samples say almost nothing about p99
+    - Mean 2.3 s, p50 3.36 s, and the p99 is roughly 2.6 s
+    - Mean 3.36 s, p50 2.4 s, and the p99 is the 11th of the 12 sorted values
+  correct: 1
+- source: 71ecf4bde5ab
+  question: A streamed request with a 400-token prompt and 200-token output has TTFT 1.6 s and total time 12.0 s. The same model on the same machine, with a 1,600-token prompt and a 200-token output, takes 15.1 s total. What is the best estimate of its TTFT?
+  options:
+    - About 1.6 s, because TTFT does not depend on prompt length
+    - About 3.2 s, because doubling tokens roughly doubles prefill
+    - About 25.6 s, because prefill grows with the square of prompt length
+    - About 6.4 s, because a 4x longer prompt means roughly 4x the prefill
+  correct: 3
+- source: f196fd27e169
+  question: "Two services run the same model on the same hardware. Service A: classification, 500-token documents in, one token out. Service B: chat, 40-token prompts in, 600 tokens out. Both are too slow and you can upgrade one component per service. What should you upgrade?"
+  options:
+    - "A: a faster processor. B: faster memory bandwidth"
+    - "A: faster memory bandwidth. B: a faster processor"
+    - "Both: faster memory bandwidth, since it limits every LLM"
+    - "Both: a faster processor, since the model is identical"
+  correct: 0
+- source: 295fe2bea013
+  question: "A teammate reports a benchmark: before 8.2 tokens/sec, after 9.1 tokens/sec, and asks if the optimization is worth shipping. Which set of questions should you ask first?"
+  options:
+    - Which GPU was used, which driver version, and what was the room temperature?
+    - What was the mean latency, the peak tokens/sec, and the largest single run?
+    - What was the workload shape, how many runs and what variance, and was warmup equal?
+    - Did the code pass review, was the model retrained, and was the result above 9 tokens/sec?
+  correct: 2

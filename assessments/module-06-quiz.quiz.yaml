@@ -1,0 +1,59 @@
+# Multiple-choice version of the quiz in module-06-quiz.md (question N = question N there).
+# The lesson's model answer is shown as the explanation. `source` fingerprints the original
+# question + answer; if the lesson changes, the site flags the question for review.
+- source: 2ffec2df2985
+  question: A Dockerfile uses FROM nvidia/cuda:12.1.0-devel-ubuntu22.04, runs COPY . . before pip install, keeps apt and pip caches, and does ARG HF_TOKEN then RUN echo $HF_TOKEN > /root/.cache/huggingface/token. Which problem is the most serious, and why?
+  options:
+    - The devel base image, because it adds gigabytes to every cold start
+    - The token written in a layer, because the secret stays recoverable from the image
+    - COPY . . before pip install, because every code edit reinstalls all packages
+    - Leftover apt and pip caches, because they add hundreds of megabytes of weight
+  correct: 1
+- source: 5af0039cace4
+  question: Your container on a rented A10G starts cleanly, answers requests correctly, and produces 4 tokens/sec with no errors in the logs. What is almost certainly wrong, and what do you check first?
+  options:
+    - It is silently running on CPU; check torch.cuda.is_available() inside the container
+    - It is bandwidth-bound; compute the A10G decode ceiling and compare against it
+    - Kernels are still compiling; wait for warmup to finish and then re-run the test
+    - The batch size is too small; raise max_num_seqs and re-run the benchmark
+  correct: 0
+- source: 4766bddc31c4
+  question: Which weight-loading strategy fits a serverless endpoint with scale-to-zero that receives traffic in unpredictable bursts?
+  options:
+    - Mount the weights from a network volume so the image stays small
+    - Download the weights from the model hub each time the container starts
+    - Bake the weights into the image so a cold start pays only the image pull
+    - Download a quantized copy on the first request and cache it on local disk
+  correct: 2
+- source: 088fed57e160
+  question: During a rolling update, the orchestrator starts the new container, sees the HTTP port respond, marks it healthy and kills the old one. The service is then down for four minutes. What went wrong and what should change?
+  options:
+    - The image pull was slow; pre-pull the image onto every node before updating
+    - Liveness was treated as readiness; gate traffic on a model-loaded readiness check
+    - The new container ran out of VRAM; lower max_model_len before the next rollout
+    - The health check probed the wrong port; point it at the model server's port
+  correct: 1
+- source: 65394b00d56e
+  question: You must serve a 3 B parameter FP16 model with num_hidden_layers 32, num_key_value_heads 4, head_dim 128, max_model_len 8,192 and max_num_seqs 24, plus 2 GB of headroom. Which is the smallest suitable GPU tier?
+  options:
+    - 16 GB, since weights plus headroom come to only about 8 GB
+    - 16 GB, since the total comes to about 14.4 GB
+    - 24 GB, since the total comes to about 21 GB
+    - 40 GB, since the total comes to about 34 GB
+  correct: 2
+- source: 5febe0718065
+  question: Why does a warmup inference belong in the readiness check rather than being skipped to save startup time?
+  options:
+    - It reduces the model's memory footprint once loaded
+    - It is required by most container orchestrators
+    - It improves the quality of the model's first outputs
+    - It pays lazy init costs and proves a token runs on the device
+  correct: 3
+- source: d9e5fea66a86
+  question: You rent a GPU at $0.65/hour, work for 90 minutes and destroy it. Had you stopped it instead, its attached 100 GB volume would bill at $0.10/GB/month. What are the two costs?
+  options:
+    - $0.98 for the session; $10.00 per month while stopped
+    - $0.65 for the session; $10.00 per month while stopped
+    - $0.98 for the session; $0 per month while stopped
+    - $1.30 for the session; $1.00 per month while stopped
+  correct: 0

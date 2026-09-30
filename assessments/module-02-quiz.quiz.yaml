@@ -1,0 +1,59 @@
+# Multiple-choice version of the quiz in module-02-quiz.md (question N = question N there).
+# The lesson's model answer is shown as the explanation. `source` fingerprints the original
+# question + answer; if the lesson changes, the site flags the question for review.
+- source: 818c35d7d805
+  question: You export a model to ONNX. It works perfectly with your 128-token test prompt. In production it fails on the second request. What is the most likely cause?
+  options:
+    - The opset version is too low
+    - The execution provider is not supported on the production machine
+    - The external weights file was not deployed alongside the graph
+    - Batch and sequence dimensions were not declared as dynamic axes
+  correct: 3
+- source: 158a43225664
+  question: A "GPU deployment" runs 15% slower than the CPU version. Its partition log shows CUDAExecutionProvider assigned 1,610 nodes, CPUExecutionProvider assigned 249 nodes, and 87 subgraphs. What explains the slowdown, and what should you try?
+  options:
+    - Each subgraph boundary copies tensors between devices on every forward pass; find which ops fell back to CPU, or run entirely on CPU
+    - The 249 CPU nodes are simply slower than GPU nodes; add more CPU threads so the CPU part can keep pace with the GPU part of the graph
+    - The GPU is underfed with too few nodes; raise the batch size so the 1,610 CUDA nodes have enough work to hide latency
+    - Having 87 subgraphs lets them run in parallel, so the cause is elsewhere; check whether the GPU driver is out of date
+  correct: 0
+- source: 73ceeed92c83
+  question: Your parity check against the reference model reports a max absolute difference of 0.41, with tolerance 1e-3. What should you do?
+  options:
+    - "Ship it: small float differences are normal after operations are reordered"
+    - Ship it after loosening the tolerance to 0.5, since outputs still look plausible
+    - "Do not ship: it is a different computation, likely a wrong static shape or dtype"
+    - "Do not ship: switch the execution provider, since only the provider causes this gap"
+  correct: 2
+- source: c5cbce1f84f5
+  question: "Choose execution provider orders for: (a) a Windows desktop app on mixed NVIDIA, AMD and integrated-graphics hardware, (b) an overnight document batch service on a 32-vCPU VM with no GPU, (c) an iOS app doing on-device text classification."
+  options:
+    - (a) CUDA, CPU; (b) CPU; (c) CoreML only, since it is the native accelerator
+    - (a) DirectML, CPU; (b) CPU; (c) CoreML, CPU, and measure both
+    - (a) DirectML, CPU; (b) CUDA, CPU as a fallback; (c) CPU only
+    - (a) CUDA, DirectML, CPU; (b) DirectML, CPU; (c) CoreML, CPU
+  correct: 1
+- source: cfdebefb87b1
+  question: Which workload is the best fit for ONNX Runtime rather than a GPU serving engine like vLLM?
+  options:
+    - A document classification service running on CPU-only cloud instances
+    - A chat product serving 200 concurrent users on an A100
+    - A code-generation assistant producing long outputs for 50 concurrent developers
+    - A high-throughput summarization pipeline on a multi-GPU server
+  correct: 0
+- source: 756b3207d929
+  question: Your team lead proposes raising the ONNX Runtime graph optimization level to 3 everywhere, because "more fusion means faster inference, so it is strictly better." What is the flaw?
+  options:
+    - Level 3 fusions change numerical results enough to fail any parity check
+    - Level 3 only applies to GPU providers and is ignored on CPU deployments
+    - Level 3 reduces throughput under high concurrency because fused ops serialize
+    - It ignores load time, which hurts deployments that cold-start frequently
+  correct: 3
+- source: 95d021985654
+  question: "On a machine with 8 physical and 16 logical cores, an intra_op thread sweep gives: 1 thread 6.2 tok/s, 2 threads 11.1, 4 threads 17.8, 8 threads 21.3, 16 threads 19.1. Which setting should you ship, and why is 16 worse?"
+  options:
+    - 16, because the drop is noise and more threads always add compute
+    - 4, because the gain from 4 to 8 is too small to justify the threads
+    - 8, because 16 logical cores share 8 physical cores and add only overhead
+    - 8, because the operating system caps each process at 8 active worker threads
+  correct: 2

@@ -1,0 +1,67 @@
+# Multiple-choice version of the quiz in module-07-quiz.md (question N = question N there).
+# The lesson's model answer is shown as the explanation. `source` fingerprints the original
+# question + answer; if the lesson changes, the site flags the question for review.
+- source: 36f8bec7ea8c
+  question: A GPU instance costs $2.40/hour and your measured throughput is 1,200 tokens/sec. What is the effective cost per million tokens at 15% utilization?
+  options:
+    - $0.08 per million tokens
+    - $3.70 per million tokens
+    - $0.56 per million tokens
+    - $37.04 per million tokens
+  correct: 1
+- source: 8c7d20e2d47a
+  question: Same instance ($2.40/hour, 1,200 tokens/sec). Your service handles 5,000 requests/day averaging 350 output tokens each, on an instance running continuously. A commercial API charges $0.30 per million tokens. What is your effective cost, and how does it compare?
+  options:
+    - About $0.56/M, so self-hosting costs roughly 2x the API
+    - About $3.29/M, so the API is roughly 11x cheaper
+    - About $329/M, so the API is roughly 1,100x cheaper
+    - About $32.90/M, so the API is roughly 110x cheaper
+  correct: 3
+- source: 87ce67fabb59
+  question: Which term has the largest effect on effective cost per million tokens for a typical low-volume self-hosted deployment?
+  options:
+    - The utilization
+    - The hourly instance rate
+    - The measured throughput
+    - The model's parameter count
+  correct: 0
+- source: 2503b9666a36
+  question: Which of these workloads should run on serverless rather than a dedicated pod?
+  options:
+    - A batch pipeline running 6 hours nightly at full load
+    - An internal tool getting about 80 requests per working day
+    - A public API averaging 15 requests/second continuously
+    - All three, since serverless bills only per second used
+  correct: 1
+- source: 4260b2a77d35
+  question: "A serverless cold start breaks down as: container pull 60 s, weight load 120 s, engine warmup 25 s (total 205 s). The model is FP16 and the image uses a devel CUDA base. Which mitigation has the largest effect, and roughly what total do all three mitigations reach?"
+  options:
+    - Shrink the image to a runtime base; total falls to about 150 s
+    - Lower the graph optimization level; total falls to about 180 s
+    - Quantize the weights to INT4; total falls to about 70 s
+    - Pre-pull the image on each node; total falls to about 25 s
+  correct: 2
+- source: c9f0fb9cea3c
+  question: Two services each get 300 requests/day with a 5-minute idle timeout and a 180 s cold start. X gets all 300 between 14:00 and 15:00; Y gets one roughly every 4.8 minutes around the clock. Roughly what fraction of users hit a cold start?
+  options:
+    - X about 0.3% and Y 30-100%, since Y's gaps sit right at the timeout
+    - Both about 0.3%, since both services see the same 300 requests a day
+    - X near 100% and Y about 0.3%, since bursts overwhelm a single worker
+    - Both near 100%, since a 180 s cold start exceeds the typical gap
+  correct: 0
+- source: d136acd2ca94
+  question: 'A colleague reports: "TTFT went from 0.9 s locally to 1.3 s on the cloud endpoint. The cloud deployment is slower at prefill." What is wrong with this conclusion?'
+  options:
+    - Nothing; 1.3 s against 0.9 s is a clear 44% prefill regression
+    - Nothing; cloud GPUs run lower clocks, so slower prefill is expected
+    - TTFT must be measured at higher concurrency to be a fair comparison
+    - The remote figure includes network round trip; compare TPOT instead
+  correct: 3
+- source: b3b4c84cd11b
+  question: A legal practice processes client documents under confidentiality obligations, at moderate steady volume. Where should it sit on the deployment spectrum, and what decides it?
+  options:
+    - Commercial API, because moderate volume cannot justify dedicated capacity
+    - Self-hosted or private endpoint, because confidentiality obligations decide first
+    - Rented pods, because steady volume keeps utilization high enough to pay off
+    - Serverless, because moderate volume keeps per-second billing the cheapest
+  correct: 1

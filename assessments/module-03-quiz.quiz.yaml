@@ -1,0 +1,67 @@
+# Multiple-choice version of the quiz in module-03-quiz.md (question N = question N there).
+# The lesson's model answer is shown as the explanation. `source` fingerprints the original
+# question + answer; if the lesson changes, the site flags the question for review.
+- source: ea9fb227268b
+  question: Four requests are served with static batching, capacity 4. Their output lengths are 40, 60, 90 and 300 tokens. What is the utilization of the batch?
+  options:
+    - About 59.2%
+    - About 40.8%
+    - About 81.7%
+    - Exactly 25%
+  correct: 1
+- source: ffd3885c08da
+  question: You switch from static to continuous batching, capacity 8. There are exactly 8 requests with output lengths 15, 20, 25, 30, 400, 410, 420 and 430 tokens, and no queue. What happens?
+  options:
+    - Wall-clock time drops about 3.5x, matching the jump in utilization
+    - Wall-clock time drops to roughly the average length, about 219 steps
+    - Nothing changes at all, because the batch capacity was already full
+    - Utilization rises sharply, but wall-clock time stays about 430 steps
+  correct: 3
+- source: "232539626837"
+  question: Which property of a workload determines how much continuous batching improves throughput?
+  options:
+    - The variance in output length
+    - The average output length
+    - The total number of requests served
+    - The average prompt length
+  correct: 0
+- source: 9244c6bafb1d
+  question: A GPU has 12 GB free after loading weights. KV cache is 28 KB per token, average conversation length is 500 tokens, and max_model_len is 8,192. Roughly how many more concurrent conversations does PagedAttention allow than fixed reservation at max_model_len?
+  options:
+    - About 2x more
+    - About 4x more
+    - About 16x more
+    - About 50x more
+  correct: 2
+- source: 35f0d584a511
+  question: With a PagedAttention block size of 16 tokens, how many blocks do sequences of 33, 80 and 200 tokens use, and how many token slots are wasted in each?
+  options:
+    - Blocks 2, 5, 12; wasted 1, 0, 8
+    - Blocks 3, 6, 13; wasted 15, 16, 8
+    - Blocks 3, 5, 12; wasted 15, 0, 8
+    - Blocks 3, 5, 13; wasted 15, 0, 8
+  correct: 3
+- source: 6f5565f5a578
+  question: Under load, your vLLM server shows 6 running sequences, a waiting queue of 19, KV cache utilization 100%, and GPU compute utilization 31%. What is the bottleneck, and which change adds capacity rather than rationing it?
+  options:
+    - Compute is the bottleneck; raise max_num_seqs so more sequences run at once
+    - KV cache memory is the bottleneck; quantize the weights to free VRAM for cache
+    - KV cache memory is the bottleneck; lower max_num_seqs so the queue drains
+    - The scheduler is the bottleneck; lower max_model_len so scheduling runs faster each step
+  correct: 1
+- source: 2984de294f84
+  question: One vLLM deployment must serve both an interactive streaming chat UI and an overnight job summarizing 50,000 documents. A colleague suggests finding "the optimal settings." What is the best response?
+  options:
+    - No single setting suits both, since throughput trades against latency; run two deployments or reconfigure for a batch window
+    - Set max_num_seqs as high as memory allows, since maximum throughput also gives the lowest possible latency to every chat user
+    - Set max_num_seqs to 1, since serving one sequence at a time gives both workloads the fastest possible responses
+    - Use the vLLM defaults, since they are already tuned to balance chat latency and batch throughput equally well
+  correct: 0
+- source: 51405d16e7f7
+  question: Every request to your application starts with the same 800-token system prompt, followed by a short user question. Which PagedAttention feature makes this cheap, and what design guidance follows?
+  options:
+    - Block paging; keep the system prompt short so each copy fits in fewer blocks
+    - Copy-on-write; put the user question first so requests diverge as late as possible
+    - Prefix sharing; put shared content first and variable user content last
+    - Continuous batching; send requests together so they share one batch slot
+  correct: 2
